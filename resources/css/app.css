@@ -1,0 +1,105 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+@import '@fortawesome/fontawesome-free/css/fontawesome.min.css';
+@import '@fortawesome/fontawesome-free/css/solid.min.css';
+@import '@fortawesome/fontawesome-free/css/brands.min.css';
+
+/* FOOTER */
+
+.footer-custom {
+    background-color: #eeeeee;
+    color: #303236;
+}
+
+.footer-custom p {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.footer-custom h5 {
+    font-weight: 600;
+}
+
+.social-icon {
+    background-color: #303236;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+/* DIVISORI DESKTOP */
+
+@media (min-width: 992px) {
+    .footer-column {
+        border-left: 1px solid #cccccc;
+        padding-left: 25px;
+    }
+}
+
+/* STILE GENERALE */
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: #303236;
+}
+
+.navbar {
+    background-color: #151515 !important;
+}
+
+main {
+    background-color: #f5f5f5;
+}
+
+/* CAROSELLO */
+
+#autoCarousel {
+    width: 94%;
+    max-width: 1050px;
+    margin: 25px auto 0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.carousel-img {
+    width: 100%;
+    height: auto;
+}
+
+/* CAROSELLO MOBILE */
+
+@media (max-width: 767px) {
+    .carousel-img {
+        height: 40vh;
+    }
+}
+
+/* FOTO CATALOGO AUTOMOBILI */
+
+.car-cover {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+/* MINIATURE GALLERIA */
+
+.gallery-thumb {
+    flex-shrink: 0;
+    width: 100px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.gallery-thumb img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.gallery-thumb:hover {
+    border-color: #303236;
+}
