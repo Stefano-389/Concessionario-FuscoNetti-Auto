@@ -74,12 +74,15 @@ main {
     }
 }
 
-/* FOTO CATALOGO AUTOMOBILI */
+/* DIMENSIONI STANDARD FOTOGRAFIE AUTO */
 
 .car-cover {
     width: 100%;
+    height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    object-position: center;
+    display: block;
 }
 
 /* MINIATURE GALLERIA */
@@ -96,10 +99,13 @@ main {
 
 .gallery-thumb img {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    height: 75px;
     object-fit: cover;
+    object-position: center;
+    display: block;
 }
 
 .gallery-thumb:hover {
     border-color: #303236;
 }
+

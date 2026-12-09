@@ -13,12 +13,22 @@ class CarController extends Controller
 
         // RICERCA DALLA NAVBAR
         if ($request->filled('search')) {
+
             $search = $request->search;
 
             $query->where(function ($q) use ($search) {
+
                 $q->where('brand', 'like', '%' . $search . '%')
-                  ->orWhere('model', 'like', '%' . $search . '%');
+                    ->orWhere('model', 'like', '%' . $search . '%');
+
             });
+        }
+
+        // FILTRO CONDIZIONE DEL VEICOLO
+        $selectedConditions = $request->array('condition');
+
+        if (!empty($selectedConditions)) {
+            $query->whereIn('vehicle_condition', $selectedConditions);
         }
 
         // FILTRO MARCHE
@@ -34,6 +44,9 @@ class CarController extends Controller
         if (!empty($selectedFuels)) {
             $query->whereIn('fuel', $selectedFuels);
         }
+
+        // ELENCO CONDIZIONI
+        $conditions = ['Nuovo', 'Usato', 'Km 0'];
 
         // ELENCO MARCHE DAL DATABASE
         $brands = Car::select('brand')
@@ -54,15 +67,18 @@ class CarController extends Controller
             'cars',
             'brands',
             'fuels',
+            'conditions',
             'selectedBrands',
-            'selectedFuels'
+            'selectedFuels',
+            'selectedConditions'
         ));
     }
 
-            public function show($id)
-        {
-            $car = Car::findOrFail($id);
+    // SCHEDA DETTAGLIO AUTOMOBILE
+    public function show($id)
+    {
+        $car = Car::findOrFail($id);
 
-            return view('cars.show', compact('car'));
-        }
+        return view('cars.show', compact('car'));
+    }
 }
