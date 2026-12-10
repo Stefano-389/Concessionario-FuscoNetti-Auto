@@ -14,42 +14,54 @@ class Car extends Model
         'version',
         'vehicle_condition',
         'year',
+        'registration_date',
         'km',
         'price',
-        'color',
-        'description',
-        'offer_notes',
-        'img',
-        'available',
 
         // CARATTERISTICHE TECNICHE
         'fuel',
         'transmission',
-        'registration_date',
+        'body_type',
         'engine_capacity',
         'power_kw',
         'euro_class',
-        'body_type',
+        'drive_type',
         'doors',
         'seats',
+        'color',
         'owners',
         'warranty_months',
-        'drive_type',
+
+        // DESCRIZIONI
+        'description',
+        'offer_notes',
+
+        // IMMAGINI E DISPONIBILITÀ
+        'img',
+        'available',
+
+        // VALUTAZIONE DEL PREZZO
+        'price_rating_visible',
+        'price_rating_ranges',
 
     ];
 
     protected $casts = [
+
         'registration_date' => 'date',
         'available' => 'boolean',
+        'price_rating_visible' => 'boolean',
+        'price_rating_ranges' => 'array',
+
     ];
 
-    // RELAZIONE ONE TO MANY - FOTOGRAFIE
+    // RELAZIONE CON LE FOTOGRAFIE
     public function images()
     {
         return $this->hasMany(CarImage::class);
     }
 
-    // RELAZIONE MANY TO MANY - OPTIONAL
+    // RELAZIONE CON GLI OPTIONAL
     public function options()
     {
         return $this->belongsToMany(Option::class);

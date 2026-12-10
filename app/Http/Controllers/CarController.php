@@ -4,14 +4,17 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Car;
+use App\Models\User;
+use Illuminate\Support\Facades\Storage;
 
 class CarController extends Controller
 {
+    // ELENCO AUTOMOBILI PUBBLICATE
     public function index(Request $request)
     {
-        $query = Car::query();
+        $query = Car::where('available', true);
 
-        // RICERCA DALLA NAVBAR
+        // RICERCA
         if ($request->filled('search')) {
 
             $search = $request->search;
@@ -20,47 +23,46 @@ class CarController extends Controller
 
                 $q->where('brand', 'like', '%' . $search . '%')
                     ->orWhere('model', 'like', '%' . $search . '%');
-
             });
         }
 
-        // FILTRO CONDIZIONE DEL VEICOLO
+        // FILTRO CONDIZIONE
         $selectedConditions = $request->array('condition');
 
         if (!empty($selectedConditions)) {
             $query->whereIn('vehicle_condition', $selectedConditions);
         }
 
-        // FILTRO MARCHE
+        // FILTRO MARCA
         $selectedBrands = $request->array('brand');
 
         if (!empty($selectedBrands)) {
             $query->whereIn('brand', $selectedBrands);
         }
 
-        // FILTRO ALIMENTAZIONI
+        // FILTRO ALIMENTAZIONE
         $selectedFuels = $request->array('fuel');
 
         if (!empty($selectedFuels)) {
             $query->whereIn('fuel', $selectedFuels);
         }
 
-        // ELENCO CONDIZIONI
+        // VALORI DEI FILTRI
         $conditions = ['Nuovo', 'Usato', 'Km 0'];
 
-        // ELENCO MARCHE DAL DATABASE
-        $brands = Car::select('brand')
+        $brands = Car::where('available', true)
+            ->select('brand')
             ->distinct()
             ->orderBy('brand')
             ->pluck('brand');
 
-        // ELENCO ALIMENTAZIONI DAL DATABASE
-        $fuels = Car::select('fuel')
+        $fuels = Car::where('available', true)
+            ->select('fuel')
             ->distinct()
             ->orderBy('fuel')
             ->pluck('fuel');
 
-        // RISULTATI DELLA RICERCA
+        // RECUPERO AUTOMOBILI
         $cars = $query->get();
 
         return view('cars.index', compact(
@@ -74,11 +76,55 @@ class CarController extends Controller
         ));
     }
 
-    // SCHEDA DETTAGLIO AUTOMOBILE
-    public function show($id)
+    // SCHEDA AUTOMOBILE PUBBLICATA
+    public function show(string $id)
+    {
+        $car = Car::where('available', true)
+            ->findOrFail($id);
+
+        return view('cars.show', compact('car'));
+    }
+
+    // VISUALIZZAZIONE FOTOGRAFIE
+    public function photo(Request $request, string $id, string $photo)
     {
         $car = Car::findOrFail($id);
 
-        return view('cars.show', compact('car'));
+        $user = $request->user();
+
+        $isAdmin = $user instanceof User && $user->is_admin;
+
+        abort_unless($car->available || $isAdmin, 404);
+
+        $path = $photo === 'cover'
+            ? $car->img
+            : $car->images()->findOrFail($photo)->path;
+
+        abort_if(empty($path), 404);
+
+        $filename = basename($path);
+
+        $headers = ['Cache-Control' => 'private, no-store'];
+
+        // NUOVE FOTOGRAFIE NELLO STORAGE PRIVATO
+        if ($path === 'car-photos/' . $car->id . '/' . $filename) {
+
+            /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
+            $disk = Storage::disk('local');
+
+            abort_unless($disk->exists($path), 404);
+
+            return $disk->response($path, null, $headers);
+        }
+
+        // FOTOGRAFIE PRECEDENTI
+        if ($path === 'media/cars/' . $car->id . '/' . $filename) {
+
+            abort_unless(is_file(public_path($path)), 404);
+
+            return response()->file(public_path($path), $headers);
+        }
+
+        abort(404);
     }
 }

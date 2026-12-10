@@ -28,7 +28,7 @@
                                     <button type="button" class="btn p-0 border-0 w-100 d-block" data-bs-toggle="modal"
                                         data-bs-target="#photoModal" aria-label="Ingrandisci fotografia">
 
-                                        <img src="{{ asset($car->img) }}" class="d-block w-100 car-cover"
+                                        <img src="{{ route('cars.photo', [$car->id, 'cover']) }}" class="d-block w-100 car-cover"
                                             alt="{{ $car->brand }} {{ $car->model }}">
 
                                     </button>
@@ -43,7 +43,7 @@
                                     <button type="button" class="btn p-0 border-0 w-100 d-block" data-bs-toggle="modal"
                                         data-bs-target="#photoModal" aria-label="Ingrandisci fotografia">
 
-                                        <img src="{{ asset($image->path) }}" class="d-block w-100 car-cover"
+                                        <img src="{{ route('cars.photo', [$car->id, $image->id]) }}" class="d-block w-100 car-cover"
                                             alt="{{ $car->brand }} {{ $car->model }}">
 
                                     </button>
@@ -82,7 +82,7 @@
                             <button type="button" class="gallery-thumb" data-bs-target="#carGallery"
                                 data-bs-slide-to="0" aria-label="Foto di copertina">
 
-                                <img src="{{ asset($car->img) }}" alt="Copertina">
+                                <img src="{{ route('cars.photo', [$car->id, 'cover']) }}" alt="Copertina">
 
                             </button>
                         @endif
@@ -93,7 +93,7 @@
                                 data-bs-slide-to="{{ $loop->index + ($car->img ? 1 : 0) }}"
                                 aria-label="Fotografia aggiuntiva {{ $loop->iteration }}">
 
-                                <img src="{{ asset($image->path) }}" alt="Fotografia vettura" loading="lazy">
+                                <img src="{{ route('cars.photo', [$car->id, $image->id]) }}" alt="Fotografia vettura" loading="lazy">
 
                             </button>
                         @endforeach
@@ -262,53 +262,81 @@
                     @endif
 
 
-                    {{-- CARATTERISTICHE COMMERCIALI --}}
-                    @php
-                        $highlights = $car->options->where('category', 'In evidenza')->sortBy('name');
-                    @endphp
-
-                    @if ($highlights->isNotEmpty() || filled($car->offer_notes))
-
-                        <hr>
-
-                        <h5 class="fw-bold mb-3">
-                            In evidenza
-                        </h5>
-
-                        @foreach ($highlights as $highlight)
-                            <p>
-                                <i class="fa-solid fa-check text-success me-2"></i>
-                                {{ $highlight->name }}
-                            </p>
-                        @endforeach
-
-                        @if (filled($car->offer_notes))
-                            <p style="white-space: pre-line;">{{ $car->offer_notes }}</p>
-                        @endif
-
-                    @endif
-
                 </div>
 
             </div>
 
         </div>
 
+
+        {{-- STORIA E DESCRIZIONE DEL VEICOLO --}}
+        @php
+            $highlights = $car->options->where('category', 'In evidenza')->sortBy('name');
+        @endphp
+
+        @if ($highlights->isNotEmpty() || filled($car->offer_notes))
+
+            <div class="card shadow-sm p-4 mt-4">
+
+                @if ($highlights->isNotEmpty())
+
+                    <h4 class="fw-bold mb-4">
+                        Storia del veicolo
+                    </h4>
+
+                    <div class="row g-2">
+
+                        @foreach ($highlights as $highlight)
+                            <div class="col-12 col-md-6">
+
+                                <i class="fa-solid fa-check text-success me-2"></i>
+
+                                {{ $highlight->name }}
+
+                            </div>
+                        @endforeach
+
+                    </div>
+
+                @endif
+
+                @if (filled($car->offer_notes))
+
+                    @if ($highlights->isNotEmpty())
+                        <hr>
+                    @endif
+
+                    <h4 class="fw-bold mb-3">
+                        Descrizione del veicolo
+                    </h4>
+
+                    <p class="mb-0" style="white-space: pre-line;">{{ $car->offer_notes }}</p>
+
+                @endif
+
+            </div>
+
+        @endif
+
         {{-- OPTIONAL E ACCESSORI --}}
         <x-car-options :car="$car" />
 
-        {{-- DESCRIZIONE COMPLETA --}}
+        {{-- METODI DI ACQUISTO --}}
         @if (filled($car->description))
             <div class="card shadow-sm p-4 mt-4">
 
                 <h4 class="fw-bold mb-3">
-                    Descrizione del veicolo
+                    Metodi di acquisto
                 </h4>
 
                 <p class="mb-0" style="white-space: pre-line;">{{ $car->description }}</p>
 
             </div>
         @endif
+
+        {{-- VALUTAZIONE DEL PREZZO --}}
+        <x-car-price-rating :car="$car" />
+
     </div>
 
     {{-- MODALE FOTOGRAFIA A SCHERMO INTERO --}}

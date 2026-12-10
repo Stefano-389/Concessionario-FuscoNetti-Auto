@@ -49,7 +49,7 @@
                         <th>Chilometraggio</th>
                         <th>Alimentazione</th>
                         <th>Prezzo</th>
-                        <th>Stato</th>
+                        <th>Pubblicazione</th>
                         <th>Azioni</th>
                     </tr>
 
@@ -62,7 +62,7 @@
 
                             <td>
                                 @if ($car->img)
-                                    <img src="{{ asset($car->img) }}" width="100" class="rounded car-cover"
+                                    <img src="{{ route('cars.photo', [$car->id, 'cover']) }}" width="100" class="rounded car-cover"
                                         style="width: 100px;" alt="{{ $car->brand }} {{ $car->model }}">
                                 @else
                                     <i class="fa-solid fa-car fa-2x text-secondary"></i>
@@ -97,11 +97,11 @@
 
                                 @if ($car->available)
                                     <span class="badge bg-success">
-                                        Disponibile
+                                        Pubblicata
                                     </span>
                                 @else
                                     <span class="badge bg-secondary">
-                                        Non disponibile
+                                        In bozza
                                     </span>
                                 @endif
 
@@ -109,12 +109,48 @@
 
                             <td>
 
-                                <a href="{{ route('cars.show', $car->id) }}" class="btn btn-sm btn-outline-dark"
-                                    target="_blank" rel="noopener" title="Visualizza automobile">
+                                {{-- ANTEPRIMA PRIVATA AUTOMOBILE --}}
+                                <a href="{{ route('admin.cars.preview', $car->id) }}"
+                                    class="btn btn-sm btn-outline-dark"
+                                    target="_blank" rel="noopener"
+                                    title="Anteprima automobile" aria-label="Anteprima automobile">
 
-                                    <i class="fa-solid fa-eye"></i>
+                                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
 
                                 </a>
+
+                                {{-- MODIFICA AUTOMOBILE --}}
+                                <a href="{{ route('admin.cars.edit', $car->id) }}"
+                                    class="btn btn-sm btn-outline-primary" title="Modifica automobile"
+                                    aria-label="Modifica automobile">
+
+                                    <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+
+                                </a>
+
+                                {{-- GESTIONE FOTOGRAFIE --}}
+                                <a href="{{ route('admin.cars.photos', $car->id) }}"
+                                    class="btn btn-sm btn-outline-success"
+                                    title="Gestione fotografie" aria-label="Gestione fotografie">
+
+                                    <i class="fa-solid fa-images" aria-hidden="true"></i>
+
+                                </a>
+
+                                {{-- ELIMINAZIONE AUTOMOBILE --}}
+                                <form action="{{ route('admin.cars.destroy', $car->id) }}"
+                                    method="POST" class="d-inline"
+                                    onsubmit="return window.confirm('Vuoi eliminare definitivamente questa automobile? Questa operazione non può essere annullata.');">
+
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                                        title="Elimina automobile" aria-label="Elimina automobile">
+                                        <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                                    </button>
+
+                                </form>
 
                             </td>
 

@@ -139,7 +139,7 @@
                                 {{-- FOTOGRAFIA --}}
                                 @if ($car->img)
 
-                                    <img src="{{ asset($car->img) }}"
+                                    <img src="{{ route('cars.photo', [$car->id, 'cover']) }}"
                                         class="card-img-top car-cover"
                                         alt="{{ $car->brand }} {{ $car->model }}"
                                         loading="lazy">

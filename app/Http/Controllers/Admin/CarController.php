@@ -7,6 +7,7 @@ use App\Models\Car;
 use App\Models\Option;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class CarController extends Controller
 {
@@ -34,6 +35,107 @@ class CarController extends Controller
     // SALVATAGGIO AUTOMOBILE
     public function store(Request $request)
     {
+        $data = $this->validateCar($request);
+
+        $selectedOptions = $data['options'] ?? [];
+
+        unset($data['options'], $data['options_present']);
+
+        $data['year'] = (int) substr($data['registration_date'], 0, 4);
+
+        $car = DB::transaction(function () use ($data, $selectedOptions) {
+
+            $car = Car::create($data);
+
+            $car->options()->sync($selectedOptions);
+
+            return $car;
+        });
+
+        return redirect()
+            ->route('admin.cars.photos', $car->id)
+            ->with('success', 'Automobile inserita correttamente! Ora puoi aggiungere le fotografie.');
+    }
+
+    // ANTEPRIMA PRIVATA AUTOMOBILE
+    public function show(string $id)
+    {
+        $car = Car::with(['images', 'options'])->findOrFail($id);
+
+        return response()
+            ->view('cars.show', compact('car'))
+            ->header('Cache-Control', 'private, no-store');
+    }
+
+    // FORM MODIFICA AUTOMOBILE
+    public function edit(string $id)
+    {
+        $car = Car::with('options')->findOrFail($id);
+
+        $options = Option::orderBy('category')
+            ->orderBy('name')
+            ->get()
+            ->groupBy('category');
+
+        return view('admin.cars.edit', compact('car', 'options'));
+    }
+
+    // AGGIORNAMENTO AUTOMOBILE
+    public function update(Request $request, string $id)
+    {
+        $car = Car::findOrFail($id);
+
+        $data = $this->validateCar($request, true);
+
+        $selectedOptions = $data['options'] ?? [];
+
+        unset($data['options'], $data['options_present']);
+
+        if (!empty($data['registration_date'])) {
+
+            $data['year'] = (int) substr($data['registration_date'], 0, 4);
+        } else {
+
+            unset($data['registration_date']);
+        }
+
+        DB::transaction(function () use ($car, $data, $selectedOptions) {
+
+            $car->update($data);
+
+            $car->options()->sync($selectedOptions);
+        });
+
+        return redirect()
+            ->route('admin.cars.index')
+            ->with('success', 'Automobile modificata correttamente!');
+    }
+
+    // ELIMINAZIONE AUTOMOBILE
+    public function destroy(string $id)
+    {
+        $car = Car::findOrFail($id);
+
+        DB::transaction(function () use ($car) {
+
+            // RIMOZIONE ASSOCIAZIONI OPTIONAL
+            $car->options()->detach();
+
+            // RIMOZIONE RIFERIMENTI FOTOGRAFIE
+            $car->images()->delete();
+
+            // ELIMINAZIONE AUTOMOBILE
+            $car->delete();
+        });
+
+        return redirect()
+            ->route('admin.cars.index')
+            ->with('success', 'Automobile eliminata correttamente!');
+    }
+
+    // VALIDAZIONE CONDIVISA
+    private function validateCar(Request $request, bool $editing = false)
+    {
         $data = $request->validate([
 
             // DATI PRINCIPALI
@@ -41,7 +143,10 @@ class CarController extends Controller
             'model' => 'required|string|max:100',
             'version' => 'nullable|string|max:255',
             'vehicle_condition' => 'required|in:Nuovo,Usato,Km 0',
-            'registration_date' => 'required|date_format:Y-m-d|before_or_equal:today',
+
+            'registration_date' => ($editing ? 'nullable' : 'required')
+                . '|date_format:Y-m-d|before_or_equal:today',
+
             'km' => 'required|integer|min:0',
             'price' => 'required|numeric|min:0|max:9999999.99',
 
@@ -67,54 +172,55 @@ class CarController extends Controller
             'available' => 'required|boolean',
 
             // OPTIONAL
+            'options_present' => $editing ? 'required|in:1' : 'nullable|in:1',
             'options' => 'nullable|array',
             'options.*' => 'integer|distinct|exists:options,id',
 
+            // VALUTAZIONE DEL PREZZO
+            'price_rating_visible' => 'required|boolean',
+            'price_rating_ranges' => 'nullable|array|size:6',
+            'price_rating_ranges.*' => 'nullable|integer|min:1|max:9999999',
+
         ]);
 
-        // RECUPERO OPTIONAL SELEZIONATI
-        $selectedOptions = $data['options'] ?? [];
+        // RECUPERO FASCE DI PREZZO
+        $ranges = array_values($data['price_rating_ranges'] ?? []);
 
-        unset($data['options']);
+        $ranges = array_map(function ($value) {
 
-        // CALCOLO AUTOMATICO ANNO
-        $data['year'] = (int) substr($data['registration_date'], 0, 4);
+            return $value === null || $value === ''
+                ? null
+                : (int) $value;
+        }, $ranges);
 
-        // SALVATAGGIO NEL DATABASE
-        DB::transaction(function () use ($data, $selectedOptions) {
+        // CONTROLLO VISIBILITÀ
+        $data['price_rating_visible'] = $request->boolean('price_rating_visible');
 
-            $car = Car::create($data);
+        if ($data['price_rating_visible']) {
 
-            $car->options()->sync($selectedOptions);
+            if (count($ranges) !== 6 || in_array(null, $ranges, true)) {
 
-        });
+                throw ValidationException::withMessages([
+                    'price_rating_ranges' => 'Inserisci tutti e sei i valori della valutazione del prezzo.',
+                ]);
+            }
 
-        return redirect()
-            ->route('admin.cars.index')
-            ->with('success', 'Automobile inserita correttamente!');
-    }
+            // CONTROLLO ORDINE CRESCENTE
+            for ($i = 1; $i < count($ranges); $i++) {
 
-    // VISUALIZZAZIONE AUTOMOBILE
-    public function show(string $id)
-    {
-        //
-    }
+                if ($ranges[$i] <= $ranges[$i - 1]) {
 
-    // FORM MODIFICA AUTOMOBILE
-    public function edit(string $id)
-    {
-        //
-    }
+                    throw ValidationException::withMessages([
+                        'price_rating_ranges' => 'Le fasce di prezzo devono essere inserite in ordine crescente.',
+                    ]);
+                }
+            }
+        }
 
-    // AGGIORNAMENTO AUTOMOBILE
-    public function update(Request $request, string $id)
-    {
-        //
-    }
+        // SALVATAGGIO FASCE
+        $data['price_rating_ranges'] =
+            count(array_filter($ranges)) > 0 ? $ranges : null;
 
-    // ELIMINAZIONE AUTOMOBILE
-    public function destroy(string $id)
-    {
-        //
+        return $data;
     }
 }
