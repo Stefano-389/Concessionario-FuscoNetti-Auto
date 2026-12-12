@@ -32,6 +32,12 @@
                         Automobili
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}"
+                       href="{{ route('about') }}" @if(request()->routeIs('about')) aria-current="page" @endif>
+                        Chi siamo
+                    </a>
+                </li>
             </ul>
 
             <form class="d-flex" method="GET"

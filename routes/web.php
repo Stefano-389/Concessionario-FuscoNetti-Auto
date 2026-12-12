@@ -5,12 +5,17 @@ use App\Http\Controllers\CarController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\CarController as AdminCarController;
 use App\Http\Controllers\Admin\CarImageController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\OptionController;
 use App\Http\Middleware\AdminMiddleware;
 
 // ROTTE PUBBLICHE
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
+
+// PAGINA ISTITUZIONALE
+Route::view('/chi-siamo', 'about')->name('about');
 
 Route::get('/cars', [CarController::class, 'index'])->name('cars.index');
 Route::get('/cars/{id}', [CarController::class, 'show'])->name('cars.show');
@@ -24,9 +29,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 
 // AREA AMMINISTRATIVA PROTETTA
 Route::middleware(AdminMiddleware::class)->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/', function () {
-        return view('admin.dashboard');
-    })->name('dashboard');
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     // AUTOMOBILI
     Route::get('/cars', [AdminCarController::class, 'index'])->name('cars.index');
@@ -36,6 +39,13 @@ Route::middleware(AdminMiddleware::class)->prefix('admin')->name('admin.')->grou
     Route::get('/cars/{id}/edit', [AdminCarController::class, 'edit'])->name('cars.edit');
     Route::put('/cars/{id}', [AdminCarController::class, 'update'])->name('cars.update');
     Route::delete('/cars/{id}', [AdminCarController::class, 'destroy'])->name('cars.destroy');
+
+    // OPTIONAL E ACCESSORI
+    Route::get('/options', [OptionController::class, 'index'])->name('options.index');
+    Route::post('/options', [OptionController::class, 'store'])->name('options.store');
+    Route::get('/options/{id}/edit', [OptionController::class, 'edit'])->name('options.edit');
+    Route::put('/options/{id}', [OptionController::class, 'update'])->name('options.update');
+    Route::delete('/options/{id}', [OptionController::class, 'destroy'])->name('options.destroy');
 
     // FOTOGRAFIE
     Route::get('/cars/{id}/photos', [CarImageController::class, 'index'])->name('cars.photos');

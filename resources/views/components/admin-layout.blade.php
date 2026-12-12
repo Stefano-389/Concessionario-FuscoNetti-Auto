@@ -65,10 +65,12 @@
 
                     </a>
 
-                    <span class="nav-link text-white-50">
+                    <a href="{{ route('admin.options.index') }}"
+                        class="nav-link text-white
+                        {{ request()->routeIs('admin.options.*') ? 'bg-secondary' : '' }}">
                         <i class="fa-solid fa-list-check me-2"></i>
                         Optional
-                    </span>
+                    </a>
 
                     <span class="nav-link text-white-50">
                         <i class="fa-solid fa-envelope me-2"></i>
