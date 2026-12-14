@@ -81,6 +81,10 @@
                     <a href="mailto:commerciale@fusconettisrl.it" class="btn btn-outline-light w-100 py-2">
                         <i class="fa-solid fa-envelope me-2" aria-hidden="true"></i>Contatta il reparto commerciale
                     </a>
+                    <a href="https://www.google.com/maps/" target="_blank" rel="noopener noreferrer"
+                       class="btn btn-outline-light w-100 py-2 mt-2" aria-label="Dove Siamo (nuova scheda)">
+                        <i class="fa-solid fa-location-dot me-2" aria-hidden="true"></i>Dove Siamo
+                    </a>
                 </div>
             </div>
         </div>

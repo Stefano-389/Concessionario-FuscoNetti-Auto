@@ -6,18 +6,33 @@ use Illuminate\Http\Request;
 use App\Models\Car;
 use App\Models\User;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
 
 class CarController extends Controller
 {
     // ELENCO AUTOMOBILI PUBBLICATE
     public function index(Request $request)
     {
+        // VALIDAZIONE DEI PARAMETRI DEL CATALOGO
+        $validator = Validator::make($request->query(), [
+            'search' => 'nullable|string|max:150',
+            'condition' => 'sometimes|array|list|max:3',
+            'condition.*' => 'required|string|in:Nuovo,Usato,Km 0',
+            'brand' => 'sometimes|array|list|max:100',
+            'brand.*' => 'required|string|max:255',
+            'fuel' => 'sometimes|array|list|max:100',
+            'fuel.*' => 'required|string|max:255',
+        ]);
+
+        abort_if($validator->fails(), 400, 'Parametri di ricerca non validi.');
+
+        $filters = $validator->validated();
         $query = Car::where('available', true);
 
         // RICERCA
-        if ($request->filled('search')) {
+        if (filled($filters['search'] ?? null)) {
 
-            $search = $request->search;
+            $search = $filters['search'];
 
             $query->where(function ($q) use ($search) {
 
@@ -27,21 +42,21 @@ class CarController extends Controller
         }
 
         // FILTRO CONDIZIONE
-        $selectedConditions = $request->array('condition');
+        $selectedConditions = $filters['condition'] ?? [];
 
         if (!empty($selectedConditions)) {
             $query->whereIn('vehicle_condition', $selectedConditions);
         }
 
         // FILTRO MARCA
-        $selectedBrands = $request->array('brand');
+        $selectedBrands = $filters['brand'] ?? [];
 
         if (!empty($selectedBrands)) {
             $query->whereIn('brand', $selectedBrands);
         }
 
         // FILTRO ALIMENTAZIONE
-        $selectedFuels = $request->array('fuel');
+        $selectedFuels = $filters['fuel'] ?? [];
 
         if (!empty($selectedFuels)) {
             $query->whereIn('fuel', $selectedFuels);

@@ -72,16 +72,6 @@
                         Optional
                     </a>
 
-                    <span class="nav-link text-white-50">
-                        <i class="fa-solid fa-envelope me-2"></i>
-                        Richieste
-                    </span>
-
-                    <span class="nav-link text-white-50">
-                        <i class="fa-solid fa-briefcase me-2"></i>
-                        Candidature
-                    </span>
-
                     <hr>
 
                     <a href="{{ route('home') }}" class="nav-link text-white">

@@ -84,12 +84,13 @@
 
     {{-- ULTIMI INSERIMENTI --}}
     <div class="card shadow-sm mb-4">
-        <div class="card-body p-4">
+        <div class="card-body p-3 p-sm-4">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <h4 class="fw-bold mb-0"><i class="fa-solid fa-clock me-2"></i>Ultime automobili inserite</h4>
                 <a href="{{ route('admin.cars.index') }}" class="btn btn-sm btn-outline-dark">Vedi tutte</a>
             </div>
-            <div class="table-responsive">
+            {{-- TABELLA DESKTOP --}}
+            <div class="table-responsive d-none d-xl-block">
                 <table class="table align-middle mb-0">
                     <thead class="table-light">
                         <tr>
@@ -107,7 +108,7 @@
                                         @if ($car->img)
                                             <img src="{{ route('cars.photo', [$car->id, 'cover']) }}"
                                                 alt="" width="64" height="48" loading="lazy"
-                                                class="rounded object-fit-cover">
+                                                class="rounded flex-shrink-0 object-fit-contain">
                                         @else
                                             <div class="bg-light rounded d-flex align-items-center justify-content-center flex-shrink-0" style="width: 64px; height: 48px;">
                                                 <i class="fa-solid fa-car text-secondary" aria-hidden="true"></i>
@@ -141,6 +142,49 @@
                         @endforelse
                     </tbody>
                 </table>
+            </div>
+
+            {{-- SCHEDE SMARTPHONE E TABLET --}}
+            <div class="d-xl-none">
+                @forelse ($recentCars as $car)
+                    <article class="border rounded p-3 mb-3">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            @if ($car->img)
+                                <img src="{{ route('cars.photo', [$car->id, 'cover']) }}"
+                                    alt="" width="80" height="60" loading="lazy"
+                                    class="dashboard-car-thumb rounded">
+                            @else
+                                <div class="dashboard-car-thumb rounded d-flex align-items-center justify-content-center">
+                                    <i class="fa-solid fa-car text-secondary" aria-hidden="true"></i>
+                                </div>
+                            @endif
+                            <div class="dashboard-car-text flex-grow-1">
+                                <div class="fw-semibold">{{ $car->brand }} {{ $car->model }}</div>
+                                <small class="text-secondary">{{ $car->version }}</small>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <span class="fw-bold">{{ number_format($car->price, 0, ',', '.') }} €</span>
+                            <span class="badge {{ $car->available ? 'bg-success' : 'bg-secondary' }}">
+                                {{ $car->available ? 'Pubblicata' : 'In bozza' }}
+                            </span>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="{{ route('admin.cars.preview', $car->id) }}"
+                                class="btn btn-outline-dark flex-fill">
+                                <i class="fa-solid fa-eye me-1" aria-hidden="true"></i>Anteprima
+                            </a>
+                            <a href="{{ route('admin.cars.edit', $car->id) }}"
+                                class="btn btn-outline-dark flex-fill">
+                                <i class="fa-solid fa-pen me-1" aria-hidden="true"></i>Modifica
+                            </a>
+                        </div>
+                    </article>
+                @empty
+                    <p class="text-center text-secondary py-3 mb-0">Nessuna automobile inserita.</p>
+                @endforelse
             </div>
         </div>
     </div>

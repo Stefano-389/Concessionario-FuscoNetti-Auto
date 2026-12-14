@@ -154,7 +154,7 @@
                     <select name="body_type" class="form-select">
                         <option value="">Seleziona</option>
 
-                        @foreach (['City car', 'Berlina', 'Utilitaria', 'SUV', 'Crossover', 'Station wagon', 'Coupé', 'Cabrio', 'Monovolume', 'Pick-up', 'Furgone', 'Altro'] as $body)
+                        @foreach (['City car', 'Berlina', 'Utilitaria', 'Hatchback', 'SUV', 'Crossover', 'Station wagon', 'Coupé', 'Sportiva', 'Cabrio', 'Monovolume', 'Pick-up', 'Furgone', 'Altro'] as $body)
                             <option value="{{ $body }}" @selected(old('body_type', $car->body_type ?? '') == $body)>
                                 {{ $body }}
                             </option>

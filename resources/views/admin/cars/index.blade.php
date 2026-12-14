@@ -34,6 +34,20 @@
         </div>
     @endif
 
+    {{-- ORDINAMENTO AUTOMOBILI --}}
+    <form method="GET" action="{{ route('admin.cars.index') }}"
+        class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <label for="cars-sort" class="form-label fw-semibold mb-0">
+            <i class="fa-solid fa-arrow-down-wide-short me-1" aria-hidden="true"></i> Ordina per
+        </label>
+        <select id="cars-sort" name="sort" class="form-select w-auto" style="max-width: 100%;"
+            onchange="this.form.submit()">
+            <option value="recent" @selected($sort === 'recent')>Ultima modifica</option>
+            <option value="alphabetical" @selected($sort === 'alphabetical')>Marca e modello (A-Z)</option>
+        </select>
+        <noscript><button type="submit" class="btn btn-outline-dark">Applica</button></noscript>
+    </form>
+
     <div class="card shadow-sm p-3">
 
         <div class="table-responsive">

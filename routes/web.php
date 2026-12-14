@@ -16,6 +16,9 @@ Route::get('/', function () {
 
 // PAGINA ISTITUZIONALE
 Route::view('/chi-siamo', 'about')->name('about');
+Route::view('/lavora-con-noi', 'careers')->name('careers');
+Route::view('/faq', 'faq')->name('faq');
+Route::view('/privacy', 'privacy')->name('privacy');
 
 Route::get('/cars', [CarController::class, 'index'])->name('cars.index');
 Route::get('/cars/{id}', [CarController::class, 'show'])->name('cars.show');

@@ -58,6 +58,9 @@ class CarImageController extends Controller
                         ]);
                     }
                 }
+
+                // Anche le foto aggiuntive aggiornano la data della vettura.
+                $car->touch();
             });
         } catch (\Throwable $error) {
             Storage::disk('local')->delete($savedPaths);
@@ -162,6 +165,9 @@ class CarImageController extends Controller
                         ]);
                     }
                 }
+
+                // Registra anche il riordino o la rimozione delle sole foto aggiuntive.
+                $car->touch();
 
                 return array_unique($removedPaths);
             });
@@ -350,6 +356,9 @@ class CarImageController extends Controller
                 $path = $image->path;
                 $image->delete();
             }
+
+            // Registra anche la rimozione di una fotografia non di copertina.
+            $car->touch();
 
             return $path;
         });

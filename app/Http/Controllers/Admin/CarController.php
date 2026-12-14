@@ -12,13 +12,22 @@ use Illuminate\Validation\ValidationException;
 class CarController extends Controller
 {
     // ELENCO AUTOMOBILI
-    public function index()
+    public function index(Request $request)
     {
-        $cars = Car::orderBy('brand')
-            ->orderBy('model')
-            ->get();
+        // Ordinamento predefinito: ultima modifica, incluse le nuove vetture.
+        $sort = $request->query('sort') === 'alphabetical' ? 'alphabetical' : 'recent';
 
-        return view('admin.cars.index', compact('cars'));
+        $query = Car::query();
+
+        if ($sort === 'alphabetical') {
+            $query->orderBy('brand')->orderBy('model')->orderBy('id');
+        } else {
+            $query->orderByDesc('updated_at')->orderByDesc('id');
+        }
+
+        $cars = $query->get();
+
+        return view('admin.cars.index', compact('cars', 'sort'));
     }
 
     // FORM NUOVA AUTOMOBILE
@@ -104,6 +113,9 @@ class CarController extends Controller
             $car->update($data);
 
             $car->options()->sync($selectedOptions);
+
+            // Registra anche un salvataggio dei soli optional.
+            $car->touch();
         });
 
         return redirect()

@@ -17,8 +17,8 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
+            'email' => 'required|string|email|max:254',
+            'password' => 'required|string|max:1024',
         ]);
 
         $credentials['is_admin'] = true;

@@ -1,10 +1,10 @@
-<nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+<nav class="navbar navbar-expand-xl bg-dark" data-bs-theme="dark">
     <div class="container">
 
-        <a class="navbar-brand d-flex align-items-center gap-2"
+        <a class="navbar-brand d-flex align-items-center gap-2 text-wrap" style="min-width: 0; max-width: calc(100% - 72px);"
            href="{{ route('home') }}">
             <img src="{{ asset('media/logo.webp') }}"
-                alt="Logo FuscoNetti" width="60" height="60">
+                alt="Logo FuscoNetti" width="60" height="60" class="flex-shrink-0">
 
             <span>FuscoNetti Auto Srl</span>
         </a>
@@ -20,7 +20,7 @@
 
         <div class="collapse navbar-collapse" id="navbarContent">
 
-            <ul class="navbar-nav mx-auto">
+            <ul class="navbar-nav mx-auto text-nowrap">
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('home') }}">
                         Home
@@ -36,6 +36,18 @@
                     <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}"
                        href="{{ route('about') }}" @if(request()->routeIs('about')) aria-current="page" @endif>
                         Chi siamo
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('careers') ? 'active' : '' }}"
+                       href="{{ route('careers') }}" @if(request()->routeIs('careers')) aria-current="page" @endif>
+                        Lavora con noi
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('faq') ? 'active' : '' }}"
+                       href="{{ route('faq') }}" @if(request()->routeIs('faq')) aria-current="page" @endif>
+                        FAQ
                     </a>
                 </li>
             </ul>
