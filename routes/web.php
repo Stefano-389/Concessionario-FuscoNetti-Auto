@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Models\Car;
 use App\Http\Controllers\CarController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\CarController as AdminCarController;
@@ -11,7 +12,17 @@ use App\Http\Middleware\AdminMiddleware;
 
 // ROTTE PUBBLICHE
 Route::get('/', function () {
-    return view('welcome');
+    $publishedCount = Car::where('available', true)->count();
+
+    $featuredCars = Car::where('available', true)
+        ->whereNotNull('img')
+        ->where('img', '<>', '')
+        ->orderByDesc('updated_at')
+        ->orderByDesc('id')
+        ->limit(4)
+        ->get();
+
+    return view('welcome', compact('publishedCount', 'featuredCars'));
 })->name('home');
 
 // PAGINA ISTITUZIONALE

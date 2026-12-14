@@ -10,12 +10,18 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
+    <style>
+        .fn-admin-chrome {
+            background-color: #151515;
+        }
+    </style>
+
 </head>
 
 <body class="bg-light d-flex flex-column min-vh-100">
 
     {{-- NAVBAR AMMINISTRATIVA --}}
-    <nav class="navbar navbar-dark bg-dark px-3">
+    <nav class="navbar navbar-dark fn-admin-chrome px-3">
 
         <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('admin.dashboard') }}">
 
@@ -39,7 +45,7 @@
         <div class="row flex-grow-1">
 
             {{-- MENU LATERALE --}}
-            <aside class="col-12 col-md-3 col-xl-2 bg-dark text-white p-3">
+            <aside class="col-12 col-md-3 col-xl-2 fn-admin-chrome text-white p-3">
 
                 <p class="text-white-50 small">
                     AMMINISTRAZIONE
@@ -111,7 +117,7 @@
     </div>
 
     {{-- FOOTER AMMINISTRATIVO --}}
-    <footer class="bg-dark text-white text-center py-3">
+    <footer class="fn-admin-chrome text-white text-center py-3">
 
         <small>
             FN Gestionale |

@@ -42,13 +42,17 @@
 
 /* STILE GENERALE */
 
+:root {
+    --fn-brand-dark: #262626;
+}
+
 body {
     font-family: 'Montserrat', sans-serif;
     color: #303236;
 }
 
 .navbar {
-    background-color: #151515 !important;
+    background-color: var(--fn-brand-dark) !important;
 }
 
 main {
@@ -68,7 +72,7 @@ main {
 /* Stessa proporzione su desktop e smartphone: nessun taglio. */
 #autoCarousel .carousel-item {
     aspect-ratio: 16 / 9;
-    background-color: #151515;
+    background-color: var(--fn-brand-dark);
 }
 
 #autoCarousel .carousel-img {
@@ -126,4 +130,44 @@ main {
 .dashboard-car-text {
     min-width: 0;
     overflow-wrap: anywhere;
+}
+
+/* LOGO AZIENDALE: FORMA CIRCOLARE IN TUTTO IL SITO */
+img[src$="/media/logo.webp"] {
+    border-radius: 50% !important;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+/* SFONDO AZIENDALE UNIFORME: HOMEPAGE, FOOTER E GESTIONALE */
+main .fn-home {
+    --fn-ink: var(--fn-brand-dark);
+}
+
+main .fn-home #autoCarousel .carousel-item,
+body .fn-footer,
+body .fn-admin-chrome {
+    background-color: var(--fn-brand-dark);
+}
+
+
+/* CHECKBOX: CONTRASTO E VISIBILITA IN TUTTO IL SITO */
+.form-check-input[type="checkbox"] {
+    border: 2px solid #737373;
+}
+
+.form-check-input[type="checkbox"]:checked,
+.form-check-input[type="checkbox"]:indeterminate {
+    background-color: var(--fn-brand-dark);
+    border-color: var(--fn-brand-dark);
+}
+
+.form-check-input[type="checkbox"]:focus {
+    border-color: var(--fn-brand-dark);
+    box-shadow: 0 0 0 0.2rem rgba(38, 38, 38, 0.18);
+}
+
+.form-check-input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--fn-brand-dark);
+    outline-offset: 3px;
 }

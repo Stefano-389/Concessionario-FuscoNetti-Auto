@@ -1,6 +1,6 @@
 <style>
     .fn-footer {
-        background: #202326;
+        background: #151515;
         color: #e4e6e8;
         font-size: .875rem;
         line-height: 1.55;
