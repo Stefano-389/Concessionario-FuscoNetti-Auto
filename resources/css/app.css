@@ -171,3 +171,448 @@ body .fn-admin-chrome {
     outline: 2px solid var(--fn-brand-dark);
     outline-offset: 3px;
 }
+
+/* LINEA DI SEPARAZIONE FOOTER */
+
+.fn-footer {
+    border-top: 7px solid #ffffff;
+}
+
+/* =========================================
+   FUSCONETTI AUTO - GLOBAL DESIGN SYSTEM
+   NEON PLATINUM
+   ========================================= */
+
+
+/* 01 - PALETTE AZIENDALE */
+
+:root {
+    --fn-midnight: #101827;
+    --fn-midnight-hover: #24334d;
+    --fn-pearl: #f2f4f8;
+    --fn-white: #ffffff;
+    --fn-steel: #555b63;
+    --fn-silver: #d6dce5;
+
+    --fn-pink: #f50087;
+    --fn-violet: #7045dc;
+    --fn-cyan: #00c8ff;
+
+    --fn-brand-dark: var(--fn-midnight);
+
+    --fn-neon: linear-gradient(
+        90deg,
+        var(--fn-pink),
+        var(--fn-violet),
+        var(--fn-cyan)
+    );
+}
+
+
+/* 02 - COLORI GLOBALI BOOTSTRAP */
+
+:root,
+[data-bs-theme="light"] {
+    --bs-dark: #101827;
+    --bs-dark-rgb: 16, 24, 39;
+
+    --bs-light: #f2f4f8;
+    --bs-light-rgb: 242, 244, 248;
+
+    --bs-primary: #7045dc;
+    --bs-primary-rgb: 112, 69, 220;
+
+    --bs-body-color: #101827;
+    --bs-body-color-rgb: 16, 24, 39;
+
+    --bs-border-color: #d6dce5;
+    --bs-secondary-color: #555b63;
+
+    --bs-link-color: #005d90;
+    --bs-link-color-rgb: 0, 93, 144;
+    --bs-link-hover-color: #5731ac;
+    --bs-link-hover-color-rgb: 87, 49, 172;
+}
+
+
+/* 03 - SFONDI GENERALI */
+
+body {
+    background-color: var(--fn-pearl);
+    color: var(--fn-midnight);
+}
+
+main {
+    background-color: var(--fn-pearl);
+}
+
+
+/* 04 - NAVBAR PUBBLICA E GESTIONALE */
+
+.navbar,
+body .fn-admin-chrome {
+    background-color: var(--fn-midnight) !important;
+}
+
+.navbar {
+    border-bottom: 2px solid transparent;
+    border-image: var(--fn-neon) 1;
+}
+
+
+/* 05 - PULSANTI PRINCIPALI GLOBALI */
+
+.btn-dark,
+.btn-primary {
+    --bs-btn-color: #ffffff;
+    --bs-btn-bg: #101827;
+    --bs-btn-border-color: #101827;
+
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: #24334d;
+    --bs-btn-hover-border-color: #24334d;
+
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: #24334d;
+    --bs-btn-active-border-color: #24334d;
+
+    --bs-btn-disabled-color: #ffffff;
+    --bs-btn-disabled-bg: #101827;
+    --bs-btn-disabled-border-color: #101827;
+
+    --bs-btn-focus-shadow-rgb: 112, 69, 220;
+
+    font-weight: 600;
+    transition: background-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.btn-dark:hover,
+.btn-primary:hover {
+    box-shadow: 0 4px 14px rgba(0, 200, 255, 0.18);
+}
+
+.btn-dark i,
+.btn-primary i {
+    color: var(--fn-cyan);
+}
+
+
+/* 06 - PULSANTI SECONDARI */
+
+.btn-outline-dark,
+.btn-outline-primary {
+    --bs-btn-color: #101827;
+    --bs-btn-border-color: #101827;
+
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: #101827;
+    --bs-btn-hover-border-color: #101827;
+
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: #24334d;
+    --bs-btn-active-border-color: #24334d;
+
+    --bs-btn-focus-shadow-rgb: 112, 69, 220;
+}
+
+
+/* 07 - HOMEPAGE */
+
+main .fn-home {
+    --fn-ink: var(--fn-pearl);
+    --fn-gold: var(--fn-midnight);
+
+    background-color: var(--fn-pearl);
+    color: var(--fn-midnight);
+}
+
+main .fn-home .fn-hero {
+    background-color: var(--fn-pearl);
+    color: var(--fn-midnight);
+}
+
+main .fn-home .fn-hero-text,
+main .fn-home .fn-hero-points {
+    color: var(--fn-steel);
+}
+
+
+/* 08 - TITOLO PRINCIPALE NEON */
+
+main .fn-home .fn-hero-title .fn-gold {
+    color: var(--fn-violet);
+
+    background-image: linear-gradient(
+        90deg,
+        #c00075,
+        #7045dc,
+        #0076b9
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* 09 - PULSANTI PERSONALIZZATI HOMEPAGE */
+
+main .fn-home .fn-btn-gold {
+    background: var(--fn-midnight);
+    color: var(--fn-white);
+    border: 1px solid var(--fn-midnight);
+    font-weight: 600;
+}
+
+main .fn-home .fn-btn-gold i {
+    color: var(--fn-cyan);
+}
+
+main .fn-home .fn-btn-gold:hover,
+main .fn-home .fn-btn-gold:focus-visible {
+    background: var(--fn-midnight-hover);
+    color: var(--fn-white);
+    border-color: var(--fn-midnight-hover);
+
+    box-shadow: 0 4px 18px rgba(0, 200, 255, 0.2);
+}
+
+main .fn-home .fn-hero .btn-outline-light {
+    --bs-btn-color: #101827;
+    --bs-btn-border-color: #101827;
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: #101827;
+    --bs-btn-hover-border-color: #101827;
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: #24334d;
+    --bs-btn-active-border-color: #24334d;
+}
+
+
+/* 10 - CAROSELLO */
+
+main .fn-home #autoCarousel {
+    box-shadow:
+        -7px 5px 25px rgba(245, 0, 135, 0.13),
+         7px 5px 25px rgba(0, 200, 255, 0.15);
+}
+
+main .fn-home #autoCarousel .carousel-item {
+    background-color: var(--fn-midnight);
+}
+
+
+/* 11 - INDICATORI HOMEPAGE */
+
+main .fn-home .fn-trust-grid {
+    background-color: var(--fn-white);
+    color: var(--fn-midnight);
+    border-color: var(--fn-silver);
+    box-shadow: 0 8px 26px rgba(16, 24, 39, 0.08);
+}
+
+main .fn-home .fn-trust-item span {
+    color: var(--fn-steel);
+}
+
+main .fn-home .fn-trust-item,
+main .fn-home .fn-trust-item + .fn-trust-item,
+main .fn-home .fn-trust-item:nth-child(n+3) {
+    border-color: var(--fn-silver);
+}
+
+main .fn-home .fn-hero-points i,
+main .fn-home .fn-trust-item i,
+main .fn-home .fn-benefit i {
+    color: #0076b9;
+}
+
+
+/* 12 - TITOLI E LINEE DECORATIVE */
+
+main .fn-home .fn-section-title::after {
+    background: var(--fn-neon);
+}
+
+
+/* 13 - SCHEDE E CARD GLOBALI */
+
+.card,
+main .fn-home .fn-featured-card {
+    --bs-card-border-color: #d6dce5;
+    --bs-card-bg: #ffffff;
+
+    border-color: var(--fn-silver);
+    background-color: var(--fn-white);
+}
+
+main .fn-home .fn-featured-card:hover {
+    box-shadow:
+        -4px 6px 20px rgba(245, 0, 135, 0.08),
+         4px 6px 20px rgba(0, 200, 255, 0.12);
+}
+
+
+/* 14 - MODULI E CAMPI DI COMPILAZIONE */
+
+.form-control,
+.form-select {
+    border-color: #8794a7;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--fn-violet);
+    box-shadow: 0 0 0 0.2rem rgba(112, 69, 220, 0.15);
+}
+
+.navbar .form-control {
+    background-color: var(--fn-white);
+    color: var(--fn-midnight);
+}
+
+.navbar .form-control::placeholder {
+    color: var(--fn-steel);
+}
+
+
+/* 15 - CHECKBOX E INTERRUTTORI */
+
+.form-check-input:checked,
+.form-check-input:indeterminate {
+    background-color: var(--fn-midnight);
+    border-color: var(--fn-midnight);
+}
+
+.form-check-input:focus {
+    border-color: var(--fn-violet);
+    box-shadow: 0 0 0 0.2rem rgba(112, 69, 220, 0.15);
+}
+
+
+/* 16 - PAGINAZIONE */
+
+.pagination {
+    --bs-pagination-color: #101827;
+    --bs-pagination-hover-color: #101827;
+    --bs-pagination-hover-bg: #e6deff;
+    --bs-pagination-active-color: #ffffff;
+    --bs-pagination-active-bg: #101827;
+    --bs-pagination-active-border-color: #101827;
+}
+
+
+/* 17 - SEZIONE FINALE HOMEPAGE */
+
+main .fn-home .fn-cta {
+    background-color: var(--fn-midnight);
+    color: var(--fn-white);
+}
+
+main .fn-home .fn-cta p {
+    color: #bbc5d5;
+}
+
+main .fn-home .fn-cta .fn-gold {
+    color: var(--fn-cyan);
+}
+
+main .fn-home .fn-cta .fn-btn-gold {
+    background: var(--fn-midnight);
+    color: var(--fn-white);
+    border-color: var(--fn-cyan);
+}
+
+main .fn-home .fn-cta .fn-btn-gold:hover {
+    background: var(--fn-midnight-hover);
+}
+
+
+/* 18 - FOOTER PUBBLICO */
+
+body .fn-footer {
+    background-color: var(--fn-midnight);
+    color: #e4e6e8;
+
+    /* Linea bianca di separazione */
+    border-top: 1px solid #ffffff;
+}
+
+body .fn-footer .fn-muted {
+    color: #bbc5d5;
+}
+
+body .fn-footer .fn-legal,
+body .fn-footer .fn-footer-panel {
+    border-color: #354052;
+}
+
+body .fn-footer .fn-social > a:hover {
+    color: var(--fn-cyan);
+    border-color: var(--fn-cyan);
+}
+
+
+/* 19 - AUTOSCOUT24 */
+
+body .fn-footer a.fn-autoscout {
+    background-color: #ffc107;
+    color: #17191b;
+}
+
+body .fn-footer a.fn-autoscout:hover {
+    background-color: #ffda44;
+}
+
+
+/* 20 - GESTIONALE */
+
+body:has(.fn-admin-chrome) main {
+    background-color: var(--fn-pearl);
+}
+
+body:has(.fn-admin-chrome) aside .nav-link.bg-secondary,
+body:has(.fn-admin-chrome) aside .nav-link.active {
+    background-color: #293550 !important;
+    color: #83e1ff !important;
+    box-shadow: inset 3px 0 0 #00c8ff;
+}
+
+body:has(.fn-admin-chrome) aside a.nav-link:hover {
+    background-color: var(--fn-midnight-hover);
+    color: #83e1ff !important;
+}
+
+footer.fn-admin-chrome {
+    border-top: 1px solid #ffffff;
+}
+
+
+/* 21 - ACCESSIBILITA */
+
+.btn:focus-visible {
+    outline: 2px solid var(--fn-violet);
+    outline-offset: 3px;
+}
+
+.navbar .btn:focus-visible,
+main .fn-home .fn-cta a:focus-visible {
+    outline-color: var(--fn-cyan);
+}
+
+@media (forced-colors: active) {
+    main .fn-home .fn-hero-title .fn-gold {
+        background: none;
+        -webkit-text-fill-color: currentColor;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn,
+    main .fn-home .fn-btn-gold {
+        transition: none;
+    }
+}
+
+/* FINE GLOBAL DESIGN SYSTEM */
